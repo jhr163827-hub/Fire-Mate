@@ -239,3 +239,4 @@ FIRE_MATE_URL=http://127.0.0.1:4180 python3 -m unittest discover -s tests -p 'te
 - 시세 조회 끝에 마지막 대비: 실시간(Cloudflare·Twelve Data·네이버)과 `live-quotes.json`으로도 못 받은 미국·국내 종목은 저장소 `chart-data/<티커>.json`·`chart-data/KR-<코드>.json`(하루 1번 갱신)의 **가장 최근 종가**를 쓴다(보유 종목의 `quoteAt`보다 새로울 때만 가격·`quoteAt`(국내 15:30 KST, 미국 21:00 UTC)·전일 대비 갱신, 그리고 성공으로 셈). 그래도 없으면 기존 가격 유지.
 - 화면 문구: `◷ … 조회 · 5/7종목 · 2종목은 이전 가격`(예전 `종목 성공 · 종목 실패`), 자산 화면 상자 제목 `이전 가격 N종목 · 이유 보기`.
 - 자동 테스트에선 `__fmChartQuoteTest`가 있을 때만(다른 테스트의 시드 가격이 바뀌지 않게). 테스트 `tests/quote-fallback.spec.cjs`(서비스 워커 막고 chart-data 응답을 바꿔서).
+- v3.5.289 코인: 업비트가 HTTP 429(요청 많음)면 1.5초 뒤 한 번 더, 그래도 못 받은 코인은 Cloudflare 시세 함수 `/api/quotes?s=BTC-KRW`(Yahoo, 키 없음)로 채움(테스트는 `__fmCfTest`일 때만). 테스트는 `tests/quote-fallback.spec.cjs` 두 번째.

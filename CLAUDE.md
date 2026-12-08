@@ -234,3 +234,8 @@ FIRE_MATE_URL=http://127.0.0.1:4180 python3 -m unittest discover -s tests -p 'te
 - 📷 가게 사진: 가게 시트 `#fmShopPhs`(여러 장, 20장까지, `fmShrink` 1600px JPEG, IndexedDB `shop:<가게 id>:<uid>`, 가게 `photos`[키]). 새 가게는 저장할 때 같이 저장(창을 그냥 닫으면 넣은 파일도 지움), 기존 가게는 넣거나 지우면 바로 저장. 누르면 크게 보기·지우기(`fmShopPhView`), 목록 줄 아이콘 자리에 첫 사진, 가게를 지우면 사진도 지움, 사진 ZIP `가게/이름/n`·되살리기 `shop:`.
 - 테스트 `tests/shops-photo-layout.spec.cjs`.
 - ⭐ 가게 별점은 0.1점 단위(사용자 "1~5점 말고 세부적으로"): 시트의 슬라이더 `#fmShopRate`(0~5, 0은 별점 없음) + 부분 채움 별(`.fm-shop-stars`, `--r`) + `4.3점`, 방문 줄 `★ 4.3`, 목록은 평균 `★4.3`. 예전 정수 별점도 그대로 읽힘. 가게 시트는 세로 flex라 자식이 줄어들지 않게(`.fm-shop-sheet>*{flex-shrink:0}` — 사진 줄이 눌려 보였음).
+
+## v3.5.288 시세 "실패" 줄이기 (사용자 "왜 실패로 뜨는데, 가장 최신 거 가져오면 되잖아")
+- 시세 조회 끝에 마지막 대비: 실시간(Cloudflare·Twelve Data·네이버)과 `live-quotes.json`으로도 못 받은 미국·국내 종목은 저장소 `chart-data/<티커>.json`·`chart-data/KR-<코드>.json`(하루 1번 갱신)의 **가장 최근 종가**를 쓴다(보유 종목의 `quoteAt`보다 새로울 때만 가격·`quoteAt`(국내 15:30 KST, 미국 21:00 UTC)·전일 대비 갱신, 그리고 성공으로 셈). 그래도 없으면 기존 가격 유지.
+- 화면 문구: `◷ … 조회 · 5/7종목 · 2종목은 이전 가격`(예전 `종목 성공 · 종목 실패`), 자산 화면 상자 제목 `이전 가격 N종목 · 이유 보기`.
+- 자동 테스트에선 `__fmChartQuoteTest`가 있을 때만(다른 테스트의 시드 가격이 바뀌지 않게). 테스트 `tests/quote-fallback.spec.cjs`(서비스 워커 막고 chart-data 응답을 바꿔서).

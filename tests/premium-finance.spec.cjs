@@ -149,6 +149,8 @@ test("comparison mode and applied assumptions are visible before editing and do 
 test("compact dashboard keeps all seven metrics and exposes report shortcuts on a standard mobile screen", async ({
   page,
 }) => {
+  // A normal month: in December and January the seasonal "🎉 N년 결산 보기" home line is added above these shortcuts.
+  await page.clock.setFixedTime(new Date("2026-06-15T12:00:00+09:00"));
   await seed(page);
   for (const [width, height] of [
     [390, 844],

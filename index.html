@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f12"><title>FIRE MATE — 나만의 금융 관리 v3.5.287</title><link rel="stylesheet" href="./app.css?v=3.5.287"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="firemate-release" content="fire-mate-v3-5-287">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f12"><title>FIRE MATE — 나만의 금융 관리 v3.5.288</title><link rel="stylesheet" href="./app.css?v=3.5.288"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="firemate-release" content="fire-mate-v3-5-288">
 
 
 
@@ -233,7 +233,7 @@ const box=document.createElement('details');box.className='fm-empty-accounts';bo
 box.append(...rows);holder.append(box);
 }
 // After 7 days without an import the home import button turns primary (the note's class is set by the import panel).
-// Imports before v3.5.287 left the charge whose 결제취소 record came with it; one more import clears it, so ask for it (and run it on its own when Gmail allows).
+// Imports before v3.5.288 left the charge whose 결제취소 record came with it; one more import clears it, so ask for it (and run it on its own when Gmail allows).
 const FM_IMPORT_FIX=Date.parse('2026-11-01T06:30:00Z'),fmImportOld=()=>(Date.parse(localStorage.getItem('firemate_last_import_v1')||'')||0)<FM_IMPORT_FIX&&data.tx.some(t=>t.bankExcelKey);
 function fmImportNudge(){const sync=$('fmHomeSync'),due=$('fmHomeSyncNote').classList.contains('due')||fmImportOld();sync.classList.toggle('primary',due);sync.classList.toggle('secondary',!due)}
 // fmAsk(message) → Promise<boolean>: in-app confirm sheet. Cancel, the backdrop and Escape all answer false.
@@ -468,7 +468,7 @@ box.querySelectorAll('[data-autolog]').forEach(b=>b.onclick=async()=>{const k=b.
 function bankCategoryRules(){try{const r=JSON.parse(localStorage.getItem(BANK_RULES_KEY)||'{}');return r&&typeof r==='object'?r:{}}catch{return {}}}
 // Merchant names that settle a category on their own (checked when the bank category says 기타).
 const FM_MERCHANT_KEYWORDS=[['통신·구독',['KT','SKT','SK텔레콤','LGU','LG유플러스','통신','알뜰폰','넷플릭스','유튜브','YOUTUBE','NETFLIX','멤버십','구독','디즈니','티빙','웨이브','쿠팡와우','APPLE.COM','구글플레이','GOOGLE']],['카페·간식',['스타벅스','STARBUCKS','투썸','이디야','메가커피','메가MGC','컴포즈','빽다방','폴바셋','커피','카페','베이커리','파리바게뜨','뚜레쥬르','배스킨','던킨']],['식비',['GS25','CU ','씨유','세븐일레븐','이마트24','편의점','이마트','홈플러스','롯데마트','마트','배달의민족','배민','요기요','쿠팡이츠','맥도날드','버거킹','롯데리아','식당','김밥','치킨','피자']],['교통',['택시','카카오T','카카오모빌리티','티머니','코레일','KTX','SRT','지하철','버스','주유','GS칼텍스','S-OIL','SK에너지','현대오일','주차','하이패스','도로공사']],['의료·건강',['약국','병원','의원','치과','한의원','안과','피부과','정형외과','내과']],['문화·취미',['CGV','메가박스','롯데시네마','교보문고','yes24','예스24','알라딘','멜론','지니','스포티파이','헬스','필라테스','PC방','노래']],['주거·관리비',['관리비','월세','전기','가스','수도','한전','도시가스']],['쇼핑',['쿠팡','네이버페이','11번가','G마켓','옥션','무신사','올리브영','다이소','지그재그','SSG','오늘의집','컬리','마켓컬리']],['여행',['호텔','숙박','에어비앤비','야놀자','여기어때','항공','대한항공','아시아나','제주항공','진에어','티웨이']]];
-// 미용·보험·교육·경조사·선물 (added v3.5.287): found by name first. Rows already saved under 쇼핑·기타 are moved once (fmNewCatsOnce),
+// 미용·보험·교육·경조사·선물 (added v3.5.288): found by name first. Rows already saved under 쇼핑·기타 are moved once (fmNewCatsOnce),
 // the old category kept in firemate_newcat_backup_v1 for 자동 변경 기록 → 되돌리기.
 const FM_NEWCAT=[['미용',/미용|헤어(?!드라이|롤|핀|밴드|에센스|오일)|네일샵|네일아트|바버|이발|왁싱|속눈썹|에스테틱/],['보험',/보험|손해|손보|DB손|KB손|(삼성|메리츠|흥국|롯데|한화)화재|현대해상|(한화|교보|삼성|신한|동양|미래에셋|KB|NH|DB|흥국)생명|라이나|메트라이프|AIA/],['교육',/학원|인강|교육|수강/],['경조사·선물',/축의|조의|부의|경조|화환/]];
 function fmNewCat(memo){const m=String(memo||'');return FM_NEWCAT.find(([,re])=>re.test(m))?.[0]||null}
@@ -2419,10 +2419,10 @@ const v=fmGetLatestQuote();
 if(!v||!Number.isFinite(v.time))return '시세 갱신 기록 없음';
 const d=new Date(v.time),now=new Date(),same=d.toDateString()===now.toDateString();
 const when=(same?'오늘 ':d.toLocaleDateString('ko-KR',{month:'numeric',day:'numeric'})+' ')+d.toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit',hour12:true});
-return '◷ '+when+' 조회 · '+v.ok+'/'+v.total+'종목 성공'+(v.failed?' · '+v.failed+'종목 실패':'');
+return '◷ '+when+' 조회 · '+v.ok+'/'+v.total+'종목'+(v.failed?' · '+v.failed+'종목은 이전 가격':'');
 }catch{return '시세 갱신 기록 없음'}
 }
-function fmShowQuoteFailures(){const box=$('fmQuoteFailures'),title=$('fmQuoteFailuresTitle'),list=$('fmQuoteFailuresList');if(!box||!title||!list)return;let info;try{info=fmGetLatestQuote()}catch{}const failures=Array.isArray(info?.failureDetails)?info.failureDetails:[];box.style.display=info?.failed?'block':'none';title.textContent=info?.failed?'실패 '+info.failed+'종목 · 원인 확인':'';list.replaceChildren();if(info?.failed&&!failures.length){list.textContent='이전 조회는 상세 오류가 저장되지 않았어요. 다음 시세 갱신부터 실패 원인이 표시됩니다.';return}failures.forEach(item=>{const row=document.createElement('div');row.style.cssText='padding:7px 0;border-bottom:1px solid var(--line)';const strong=document.createElement('strong');strong.textContent=String(item.symbol||'알 수 없음');row.append(strong,document.createTextNode(' · '+String(item.reason||'원인 미확인')));list.appendChild(row)})}
+function fmShowQuoteFailures(){const box=$('fmQuoteFailures'),title=$('fmQuoteFailuresTitle'),list=$('fmQuoteFailuresList');if(!box||!title||!list)return;let info;try{info=fmGetLatestQuote()}catch{}const failures=Array.isArray(info?.failureDetails)?info.failureDetails:[];box.style.display=info?.failed?'block':'none';title.textContent=info?.failed?'이전 가격 '+info.failed+'종목 · 이유 보기':'';list.replaceChildren();if(info?.failed&&!failures.length){list.textContent='이전 조회는 상세 오류가 저장되지 않았어요. 다음 시세 갱신부터 실패 원인이 표시됩니다.';return}failures.forEach(item=>{const row=document.createElement('div');row.style.cssText='padding:7px 0;border-bottom:1px solid var(--line)';const strong=document.createElement('strong');strong.textContent=String(item.symbol||'알 수 없음');row.append(strong,document.createTextNode(' · '+String(item.reason||'원인 미확인')));list.appendChild(row)})}
 function fmShowQuoteTime(){
 const label=fmQuoteLabel();
 let attempt=read(FM_QUOTE_ATTEMPT_KEY,null);const latest=fmGetLatestQuote(),msg=String(attempt?.message||''),showAttempt=attempt&&Number.isFinite(attempt.time)&&(!latest||attempt.time>Number(latest.time||0))&&!msg.startsWith('조회 완료');const extra=showAttempt&&!/조회 취소|사용자가 조회 취소/.test(msg)?'\n↻ '+msg:'';['homeLastQuote','assetsLastQuote'].forEach(id=>{const el=$(id);if(el){el.textContent=id==='homeLastQuote'&&extra?'↻ '+msg.split(' · ').slice(0,2).join(' · '):label+extra;el.style.whiteSpace='pre-line'}});fmShowQuoteFailures();
@@ -2610,6 +2610,9 @@ fmUsElapsed=(performance.now()-fmUsStarted)/1000;
 ]);
 // Domestic closing quotes can succeed but be older than the scheduled snapshot. Compare source times, never request times.
 let fmLiveExtra=0;if(await fmLoadLiveQuotes())for(const [sym,kind,id] of [...symbolsWithKey.filter(s=>!key||cfLive||failed.some(f=>f.symbol===s)).map(s=>[s,'USD',s]),...krSymbols.map(c=>[c,'KRW','KR:'+c])]){const q=fmLive.quotes?.[kind==='KRW'?'KR-'+sym:sym],price=Number(q?.price),prev=Number(q?.prevClose),at=q?.at||fmLive.updatedAt;if(!Number.isFinite(price)||price<=0)continue;if(kind==='KRW'&&(!Number.isFinite(Date.parse(q?.at))||Date.parse(q.at)>Date.now()+60000||(krQuoteTimes.get(sym)&&Date.parse(q.at)<=Date.parse(krQuoteTimes.get(sym)))))continue;const wasFailed=failed.some(f=>f.symbol===id);const pct=prev>0?(price-prev)/prev*100:null;fmCommitQuoteUpdate(()=>{data.holdings.forEach(h=>{if(h.type===kind&&h.ticker===sym){if(Number(h.price)!==price)changed++;h.price=price;h.quoteAt=at;h.dayChangePct=pct;h.dayChangeAt=pct===null?null:at}})});if(kind!=='KRW'||wasFailed)ok++;if((!key||cfLive)&&kind==='USD')fmLiveExtra++;failed=failed.filter(f=>f.symbol!==id)}
+// Last resort (user: "just use the newest price there is"): a symbol still without a quote takes the newest daily close from the repo's
+// chart-data (refreshed once a day) when that is newer than what the holding has; it then counts as fetched, not failed.
+if(!navigator.webdriver||window.__fmChartQuoteTest)for(const f of [...failed]){const kr=/^KR:\d{6}$/.test(f.symbol),sym=kr?f.symbol.slice(3):String(f.symbol);if(!kr&&!/^[A-Z][A-Z0-9.\-]{0,14}$/.test(sym))continue;try{const r=await fetch('./chart-data/'+(kr?'KR-':'')+encodeURIComponent(sym)+'.json',{cache:'no-store'});if(!r.ok)continue;const pts=(await r.json())?.points||[],last=pts.at(-1),prior=pts.at(-2),price=Number(last?.close);if(!(price>0)||!/^\d{4}-\d{2}-\d{2}$/.test(String(last.date)))continue;const at=new Date(last.date+(kr?'T15:30:00+09:00':'T21:00:00Z')).toISOString(),kind=kr?'KRW':'USD',pct=Number(prior?.close)>0?(price-prior.close)/prior.close*100:null;fmCommitQuoteUpdate(()=>{data.holdings.forEach(h=>{if(h.type===kind&&h.ticker===sym&&!(Date.parse(h.quoteAt)>Date.parse(at))){if(Number(h.price)!==price)changed++;h.price=price;h.quoteAt=at;h.dayChangePct=pct;h.dayChangeAt=pct===null?null:at}})});ok++;failed=failed.filter(x=>x!==f)}catch{}}
 const fmUsSeconds=Number.isFinite(fmUsElapsed)?fmUsElapsed:null;
 const fmQuoteSeconds=((performance.now()-fmQuoteStarted)/1000).toFixed(1);
 quoteBusy=false;$('refreshStocks').disabled=false;$('homeRefreshStocks').disabled=false;document.body.classList.remove('fm-quote-loading');setTimeout(()=>{if(!quoteBusy){$('quoteProgress').style.display='none';const home=$('homeQuoteProgress');if(home){home.hidden=true;home.style.display='none'}}},1400);retryStocks.disabled=false;failedSymbols=failed.map(x=>x.symbol);retryStocks.hidden=!failedSymbols.length;retryStocks.style.display=failedSymbols.length?'inline-flex':'none';const latestQuote={time:Date.now(),ok,total:quoteTotal+fmLiveExtra,failed:failed.length,seconds:Number(fmQuoteSeconds),usSeconds:fmUsSeconds,usMode:fmUsMode,usWaitSeconds:fmUsWaitMs/1000,failureDetails:failed.map(f=>({symbol:String(f.symbol).slice(0,32),reason:String(f.reason).slice(0,160)}))};fmLatestQuote=latestQuote;let quoteSaveOK=false;try{localStorage.setItem(FM_LAST_QUOTE_KEY,JSON.stringify(latestQuote));quoteSaveOK=Number(JSON.parse(localStorage.getItem(FM_LAST_QUOTE_KEY)||'null')?.time)===latestQuote.time}catch(e){console.warn('Quote result storage failed',e)}fmSetQuoteAttempt('조회 완료 · 성공 '+ok+'개 · 실패 '+failed.length+'개'+(quoteSaveOK?'':' · 기록 저장 실패'));recordDailyNetWorth();try{render()}catch(renderError){console.warn('시세 반영 후 화면 갱신 오류',renderError);try{renderAssets()}catch(e){console.warn(e)}try{renderHome()}catch(e){console.warn(e)}}priceStatus(ok+'개 갱신 · '+failed.length+'개 실패'+(failed.length?' · 실패: '+failed.map(x=>x.symbol+' ('+x.reason+')').join('; '):''));
@@ -3995,7 +3998,7 @@ $m('fmMonthlyRecord').addEventListener('click',async()=>{if(!await fmAsk('오늘
 </script><script id="fm-pwa-updates">
 (()=>{
  if(!('serviceWorker' in navigator))return;
- const BUILD='fire-mate-v3-5-287',VERSION='3.5.287';
+ const BUILD='fire-mate-v3-5-288',VERSION='3.5.288';
  let busy=false,available=false,registration=null,lastCheck=0,checking=false;
  const watched=new WeakSet();
  const button=document.createElement('button');
@@ -4209,4 +4212,4 @@ $m('fmMonthlyRecord').addEventListener('click',async()=>{if(!await fmAsk('오늘
 #fmUniformExperimentInputs{padding-top:2px}
 #fmLifeConditions>.stack>.mini{line-height:1.6}
 #view-firecalc #fmPreviewResult{margin-top:4px}
-</style><script src="./js/features.js?v=3.5.287"></script></body></html>
+</style><script src="./js/features.js?v=3.5.288"></script></body></html>

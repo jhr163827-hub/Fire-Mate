@@ -44,12 +44,12 @@ test('home and assets share quote loading, duplicate prevention, failure and off
  await expect.poll(()=>requests).toBe(1);
  await page.evaluate(()=>{document.getElementById('homeRefreshStocks').click();document.getElementById('refreshStocks').click()});
  expect(requests).toBe(1);release();
- await expect(page.locator('#homeLastQuote')).toContainText('1/1종목 성공');
+ await expect(page.locator('#homeLastQuote')).toContainText('1/1종목');
  await expect(page.locator('#homeRefreshStocks')).toBeEnabled();
  await page.locator('.bottomnav [data-view="assets"]').click();
  await expect(page.locator('#assetsLastQuote')).toHaveText(await page.locator('#homeLastQuote').textContent());
  fail=true;await page.locator('#refreshStocks').click();
- await expect(page.locator('#assetsLastQuote')).toContainText('1종목 실패');
+ await expect(page.locator('#assetsLastQuote')).toContainText('1종목은 이전 가격');
  expect(requests).toBe(2);
  const before=await page.evaluate(()=>localStorage.getItem('firemate_smart_v3'));
  await page.locator('.bottomnav [data-view="home"]').click();

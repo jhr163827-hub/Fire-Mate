@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f12"><title>FIRE MATE — 나만의 금융 관리 v3.5.289</title><link rel="stylesheet" href="./app.css?v=3.5.289"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="firemate-release" content="fire-mate-v3-5-289">
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090f12"><title>FIRE MATE — 나만의 금융 관리 v3.5.290</title><link rel="stylesheet" href="./app.css?v=3.5.290"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png"><link rel="apple-touch-icon" href="./icon-192.png"><meta name="firemate-release" content="fire-mate-v3-5-290">
 
 
 
@@ -233,7 +233,7 @@ const box=document.createElement('details');box.className='fm-empty-accounts';bo
 box.append(...rows);holder.append(box);
 }
 // After 7 days without an import the home import button turns primary (the note's class is set by the import panel).
-// Imports before v3.5.289 left the charge whose 결제취소 record came with it; one more import clears it, so ask for it (and run it on its own when Gmail allows).
+// Imports before v3.5.290 left the charge whose 결제취소 record came with it; one more import clears it, so ask for it (and run it on its own when Gmail allows).
 const FM_IMPORT_FIX=Date.parse('2026-11-01T06:30:00Z'),fmImportOld=()=>(Date.parse(localStorage.getItem('firemate_last_import_v1')||'')||0)<FM_IMPORT_FIX&&data.tx.some(t=>t.bankExcelKey);
 function fmImportNudge(){const sync=$('fmHomeSync'),due=$('fmHomeSyncNote').classList.contains('due')||fmImportOld();sync.classList.toggle('primary',due);sync.classList.toggle('secondary',!due)}
 // fmAsk(message) → Promise<boolean>: in-app confirm sheet. Cancel, the backdrop and Escape all answer false.
@@ -468,7 +468,7 @@ box.querySelectorAll('[data-autolog]').forEach(b=>b.onclick=async()=>{const k=b.
 function bankCategoryRules(){try{const r=JSON.parse(localStorage.getItem(BANK_RULES_KEY)||'{}');return r&&typeof r==='object'?r:{}}catch{return {}}}
 // Merchant names that settle a category on their own (checked when the bank category says 기타).
 const FM_MERCHANT_KEYWORDS=[['통신·구독',['KT','SKT','SK텔레콤','LGU','LG유플러스','통신','알뜰폰','넷플릭스','유튜브','YOUTUBE','NETFLIX','멤버십','구독','디즈니','티빙','웨이브','쿠팡와우','APPLE.COM','구글플레이','GOOGLE']],['카페·간식',['스타벅스','STARBUCKS','투썸','이디야','메가커피','메가MGC','컴포즈','빽다방','폴바셋','커피','카페','베이커리','파리바게뜨','뚜레쥬르','배스킨','던킨']],['식비',['GS25','CU ','씨유','세븐일레븐','이마트24','편의점','이마트','홈플러스','롯데마트','마트','배달의민족','배민','요기요','쿠팡이츠','맥도날드','버거킹','롯데리아','식당','김밥','치킨','피자']],['교통',['택시','카카오T','카카오모빌리티','티머니','코레일','KTX','SRT','지하철','버스','주유','GS칼텍스','S-OIL','SK에너지','현대오일','주차','하이패스','도로공사']],['의료·건강',['약국','병원','의원','치과','한의원','안과','피부과','정형외과','내과']],['문화·취미',['CGV','메가박스','롯데시네마','교보문고','yes24','예스24','알라딘','멜론','지니','스포티파이','헬스','필라테스','PC방','노래']],['주거·관리비',['관리비','월세','전기','가스','수도','한전','도시가스']],['쇼핑',['쿠팡','네이버페이','11번가','G마켓','옥션','무신사','올리브영','다이소','지그재그','SSG','오늘의집','컬리','마켓컬리']],['여행',['호텔','숙박','에어비앤비','야놀자','여기어때','항공','대한항공','아시아나','제주항공','진에어','티웨이']]];
-// 미용·보험·교육·경조사·선물 (added v3.5.289): found by name first. Rows already saved under 쇼핑·기타 are moved once (fmNewCatsOnce),
+// 미용·보험·교육·경조사·선물 (added v3.5.290): found by name first. Rows already saved under 쇼핑·기타 are moved once (fmNewCatsOnce),
 // the old category kept in firemate_newcat_backup_v1 for 자동 변경 기록 → 되돌리기.
 const FM_NEWCAT=[['미용',/미용|헤어(?!드라이|롤|핀|밴드|에센스|오일)|네일샵|네일아트|바버|이발|왁싱|속눈썹|에스테틱/],['보험',/보험|손해|손보|DB손|KB손|(삼성|메리츠|흥국|롯데|한화)화재|현대해상|(한화|교보|삼성|신한|동양|미래에셋|KB|NH|DB|흥국)생명|라이나|메트라이프|AIA/],['교육',/학원|인강|교육|수강/],['경조사·선물',/축의|조의|부의|경조|화환/]];
 function fmNewCat(memo){const m=String(memo||'');return FM_NEWCAT.find(([,re])=>re.test(m))?.[0]||null}
@@ -3136,10 +3136,11 @@ const FM_CT='firemate_content_v1',FM_CT_K={movie:['🎬','영화'],drama:['📺'
 let fmCtKind='',fmCtStat='',fmCtQ='',fmCtPick=null;
 function fmCtGuess(t){return /youtu|유튜브/i.test(t)?'video':/넷플|디즈니|티빙|웨이브|시즌|드라마/.test(t)?'drama':/책|소설|독서|밀리|리디|교보/.test(t)?'book':/게임|스팀|스위치|플스/.test(t)?'game':/영화|극장|CGV|메가박스/i.test(t)?'movie':''}
 function fmCtProg(c){return c.kind==='drama'&&c.ep?c.ep+(c.eps?'/'+c.eps:'')+'화':c.kind==='book'&&c.page?c.page+(c.pages?'/'+c.pages:'')+'쪽':c.note||''}
-function fmContentRender(box){const all=fmLList(FM_CT),q=fmCtQ.trim().toLowerCase(),l=all.filter(c=>(!fmCtKind||c.kind===fmCtKind)&&(!fmCtStat||c.status===fmCtStat)&&(!q||(c.title+' '+(c.platform||'')+' '+(c.memo||'')).toLowerCase().includes(q))).sort((a,b)=>(b.up||0)-(a.up||0)),last=all.filter(c=>c.status==='doing').sort((a,b)=>(b.up||0)-(a.up||0))[0];
+function fmContentRender(box){if(String(fmLifeSub||'').startsWith('run:'))return fmRunView(box,fmLifeSub.slice(4));const all=fmLList(FM_CT),q=fmCtQ.trim().toLowerCase(),l=all.filter(c=>(!fmCtKind||c.kind===fmCtKind)&&(!fmCtStat||c.status===fmCtStat)&&(!q||(c.title+' '+(c.platform||'')+' '+(c.memo||'')).toLowerCase().includes(q))).sort((a,b)=>(b.up||0)-(a.up||0)),last=all.filter(c=>c.status==='doing').sort((a,b)=>(b.up||0)-(a.up||0))[0];
  const row=c=>'<button type="button" class="fm-life-row" data-ct="'+c.id+'"><i>'+(FM_CT_K[c.kind]||FM_CT_K.etc)[0]+'</i><span><b>'+safe(c.title)+'</b><small>'+[FM_CT_S[c.status]||'',fmCtProg(c),c.rating?'★'+c.rating:'',safe(c.platform||'')].filter(Boolean).join(' · ')+'</small></span></button>';
  box.innerHTML='<form class="fm-life-add" id="fmCtForm"><input id="fmCtIn" placeholder="제목 (링크도 돼요)" maxlength="200" required aria-label="콘텐츠 제목" autocomplete="off" enterkeyhint="done"><button class="primary" aria-label="담기">＋</button></form>'
   +(last?'<div class="fm-ct-last"><button type="button" class="fm-life-main" data-ct="'+last.id+'"><small>▶ 이어서</small><b>'+safe(last.title)+'</b>'+(fmCtProg(last)?'<small>'+safe(fmCtProg(last))+'</small>':'')+'</button>'+(/^(drama|book)$/.test(last.kind)?'<button type="button" class="secondary" data-ct-step="'+last.id+'">'+(last.kind==='drama'?'+1화':'+10쪽')+'</button>':'')+(last.link?'<a class="secondary" href="'+safe(fmHttp(last.link))+'" target="_blank" rel="noopener">열기 ↗</a>':'')+'</div>':'')
+  +(fmRuns().length?'<div class="fm-life-rows">'+fmRunCards()+'</div>':'')+'<button type="button" class="secondary fm-life-wide" id="fmRunNew">🍿 정주행 목록 만들기</button>'
   +(all.some(c=>/^(want|doing)$/.test(c.status))?'<button type="button" class="secondary fm-life-wide" id="fmCtToday">🎲 오늘 뭐 볼까</button>':'')
   +(all.length>5?'<input type="search" id="fmCtFind" class="fm-life-find" placeholder="🔍 제목·플랫폼 찾기" aria-label="콘텐츠 찾기" value="'+safe(fmCtQ)+'">':'')
   +(all.length?'<div class="fm-life-chips" role="group" aria-label="종류">'+[['','전체'],...Object.entries(FM_CT_K).map(([k,[e,t]])=>[k,e+' '+t])].filter(([k])=>!k||all.some(c=>c.kind===k)).map(([k,t])=>'<button type="button" data-ct-kind="'+k+'" aria-pressed="'+(k===fmCtKind)+'">'+t+'</button>').join('')+'</div><div class="fm-life-seg fm-ct-seg" role="group" aria-label="상태">'+[['','전체'],...Object.entries(FM_CT_S)].map(([k,t])=>'<button type="button" data-ct-stat="'+k+'" aria-pressed="'+(k===fmCtStat)+'">'+t+' '+all.filter(c=>(!k||c.status===k)&&(!fmCtKind||c.kind===fmCtKind)).length+'</button>').join('')+'</div>':'')
@@ -3150,7 +3151,36 @@ function fmContentRender(box){const all=fmLList(FM_CT),q=fmCtQ.trim().toLowerCas
  box.querySelectorAll('[data-ct-kind]').forEach(b=>b.onclick=()=>{fmCtKind=b.dataset.ctKind;fmLifeRender()});box.querySelectorAll('[data-ct-stat]').forEach(b=>b.onclick=()=>{fmCtStat=b.dataset.ctStat;fmLifeRender()});
  box.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>fmCtEdit(b.dataset.ct));
  box.querySelectorAll('[data-ct-step]').forEach(b=>b.onclick=()=>{const l=fmLList(FM_CT),c=l.find(x=>x.id===b.dataset.ctStep);if(!c)return;if(c.kind==='drama')c.ep=(+c.ep||0)+1;else c.page=(+c.page||0)+10;if(c.pages&&c.page>c.pages)c.page=+c.pages;c.up=Date.now();const end=c.kind==='drama'?c.eps&&c.ep>=c.eps:c.pages&&c.page>=c.pages;if(fmLPut(FM_CT,l)){fmLifeRender();if(end)window.fmToast('끝까지 왔어요 · 눌러서 완료로 바꿀 수 있어요')}});
- if($('fmCtToday'))$('fmCtToday').onclick=fmCtToday}
+ if($('fmCtToday'))$('fmCtToday').onclick=fmCtToday;$('fmRunNew').onclick=fmRunSheet;box.querySelectorAll('[data-run]').forEach(b=>b.onclick=()=>fmRunOpen(b.dataset.run))}
+// 🍿 정주행 목록 (콘텐츠 보관함 안, 사용자 "집에서 쉴 때 볼 영화 순서 체크"): firemate_content_v1에 runs:[{id,name,at}],
+// 각 콘텐츠에 run(목록 id)·ord(순서)·grp('DAY 1' 같은 묶음)·min(분)·star(⭐ 추천). 체크하면 그 콘텐츠가 완료(doneAt), 별점·감상은 기존 콘텐츠 창.
+// 붙여넣기(fmRunParse): 한 줄에 하나, 'DAY 1'·'D1'·'1일차' 줄(또는 줄 앞)은 묶음, 'N분'은 시간, 표 머리·'총 …'·구분선은 건너뜀.
+function fmRuns(){const v=read(FM_CT,{});return Array.isArray(v?.runs)?v.runs:[]}
+const fmRunTime=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+// OTT 이름이 줄에 있으면 콘텐츠의 platform으로(제목에선 뺌).
+var FM_RUN_OTT=/(디즈니\s?\+|디즈니\s?플러스|disney\s?\+|넷플릭스|netflix|티빙|tving|웨이브|wavve|쿠팡\s?플레이|왓챠|watcha|애플\s?tv\s?\+?|시리즈온|극장|영화관)/i;function fmRunOtt(x){return /디즈니|disney/i.test(x)?'디즈니+':/넷플|netflix/i.test(x)?'넷플릭스':/티빙|tving/i.test(x)?'티빙':/웨이브|wavve/i.test(x)?'웨이브':/쿠팡/.test(x)?'쿠팡플레이':/왓챠|watcha/i.test(x)?'왓챠':/애플|apple/i.test(x)?'애플TV+':/시리즈온/.test(x)?'시리즈온':'극장'}
+function fmRunParse(txt){const lines=String(txt||'').split(/\n/).map(l=>l.replace(/[|\t]+/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean),G=/^(?:DAY|Day|day|D|데이)\s*(\d{1,2})(?!\d)|^(\d{1,2})\s*일차/,M=/(\d{2,3})\s*분/,timed=lines.some(l=>M.test(l)&&!/^총\s/.test(l)),out=[];let grp='';
+ for(let line of lines){const g=line.match(G);if(g){grp='DAY '+(g[1]||g[2]);line=line.replace(G,'').replace(/^[\s—:·\-–]+/,'').trim();if(!line||timed&&!M.test(line))continue}
+  if(/^(순서|번호)\b|^총\s|^[-—=_*\s]+$/.test(line)||timed&&!M.test(line))continue;
+  const pf=line.match(FM_RUN_OTT),mm=line.match(M),t=line.replace(FM_RUN_OTT,'').replace(M,'').replace(/⭐|★/g,'').replace(/^[-•·]\s*/,'').replace(/^\d{1,3}[.)]?\s+/,'').replace(/\s+/g,' ').trim();if(!t||!/[가-힣a-zA-Z]/.test(t)||t.length>60)continue;
+  out.push({t:t.replace(/[\s(),/·]+$/,''),min:mm?+mm[1]:0,star:/⭐|★/.test(line),grp,...(pf?{platform:fmRunOtt(pf[0])}:{})})}return out}
+function fmRunSheet(){fmLifeSheet('🍿 정주행 목록 만들기','<input id="fmRunName" maxlength="30" placeholder="목록 이름 (예: 마블 정주행)" aria-label="목록 이름"><textarea id="fmRunTxt" rows="8" placeholder="한 줄에 하나씩 붙여넣기&#10;DAY 1&#10;아이언맨 1 ⭐ 126분&#10;아이언맨 2 124분" aria-label="볼 목록"></textarea><small id="fmRunNote" class="fm-shop-note">DAY 1 같은 줄은 묶음, 126분은 시간으로 읽어요</small>',()=>{
+  const name=$('fmRunName').value.trim()||'정주행',items=fmRunParse($('fmRunTxt').value);if(!items.length){window.fmToast('목록을 붙여넣어 주세요');return false}
+  const v=read(FM_CT,{}),l=Array.isArray(v.list)?v.list:[],runs=Array.isArray(v.runs)?v.runs:[],id=uid(),n=Date.now(),key=t=>t.replace(/\s+/g,'').toLowerCase();
+  items.forEach((it,i)=>{const c=l.find(x=>!x.run&&key(x.title)===key(it.t));const f={run:id,ord:i+1,...(it.grp?{grp:it.grp}:{}),...(it.min?{min:it.min}:{}),...(it.star?{star:1}:{}),...(it.platform?{platform:it.platform}:{})};if(c)Object.assign(c,f);else l.push({id:uid(),title:it.t.slice(0,100),kind:'movie',status:'want',at:n,up:n,...f})});
+  if(!fmLPut(FM_CT,l,{runs:[...runs,{id,name,at:n}]}))return false;window.fmToast('🍿 '+name+' · '+items.length+'편');setTimeout(()=>fmRunOpen(id),0)});
+ $('fmRunTxt').oninput=e=>{const it=fmRunParse(e.target.value),m=it.reduce((s,x)=>s+x.min,0);$('fmRunNote').textContent=it.length?it.length+'편 읽었어요'+(m?' · '+fmRunTime(m):'')+([...new Set(it.map(x=>x.grp).filter(Boolean))].length?' · '+[...new Set(it.map(x=>x.grp).filter(Boolean))].length+'일':''):'DAY 1 같은 줄은 묶음, 126분은 시간으로 읽어요'}}
+function fmRunOpen(id){fmLifeSub='run:'+id;fmLayerOpen(()=>{fmLifeSub=null;fmLifeRender()});fmLifeRender();$('fmLifeOverlay').querySelector('.modal').scrollTop=0}
+function fmRunCards(){const all=fmLList(FM_CT);return fmRuns().map(r=>{const it=all.filter(c=>c.run===r.id),d=it.filter(c=>c.status==='done').length,left=it.filter(c=>c.status!=='done').reduce((s,c)=>s+(+c.min||0),0);return '<button type="button" class="fm-life-row fm-run-card" data-run="'+r.id+'"><i>🍿</i><span><b>'+safe(r.name)+'</b><small>'+(d>=it.length&&it.length?'🎉 다 봤어요':d+' / '+it.length+'편'+(left?' · 남은 '+fmRunTime(left):''))+'</small></span><em>'+(it.length?Math.round(d/it.length*100):0)+'%</em></button>'}).join('')}
+function fmRunView(box,id){const r=fmRuns().find(x=>x.id===id);if(!r){fmLifeSub=null;return fmContentRender(box)}$('fmLifeHead').textContent='🍿 '+r.name;
+ const it=fmLList(FM_CT).filter(c=>c.run===id).sort((a,b)=>(a.ord||0)-(b.ord||0)),d=it.filter(c=>c.status==='done').length,left=it.filter(c=>c.status!=='done'),lm=left.reduce((s,c)=>s+(+c.min||0),0),next=left[0],grps=[...new Set(it.map(c=>c.grp||''))];
+ const row=c=>'<div class="fm-run-row'+(c.status==='done'?' on':'')+'"><button type="button" class="fm-life-check fm-run-chk" data-run-on="'+c.id+'" aria-pressed="'+(c.status==='done')+'" aria-label="'+safe(c.title)+' 봤어요">'+(c.status==='done'?'✓':'')+'</button><button type="button" class="fm-life-main" data-ct="'+c.id+'"><b>'+(c.ord?c.ord+'. ':'')+safe(c.title)+(c.star?' ⭐':'')+'</b><small>'+[c.min?fmRunTime(+c.min):'',c.platform?'📺 '+safe(c.platform):'',c.rating?'★'+c.rating:'',c.review?safe(c.review):''].filter(Boolean).join(' · ')+'</small></button></div>';
+ box.innerHTML='<div class="fm-life-prog"><b>'+d+' / '+it.length+'편</b><small>'+(left.length?'남은 '+fmRunTime(lm)+(next?' · 다음: '+safe(next.title):''):'🎉 다 봤어요!')+'</small><div class="progress"><div style="width:'+(it.length?Math.round(d/it.length*100):0)+'%"></div></div></div>'
+  +grps.map(g=>{const gi=it.filter(c=>(c.grp||'')===g),gm=gi.reduce((s,c)=>s+(+c.min||0),0),gd=gi.filter(c=>c.status==='done').length;return '<div class="fm-run-grp">'+(g?'<p class="fm-life-h">'+safe(g)+' <small>'+gd+'/'+gi.length+(gm?' · '+fmRunTime(gm):'')+'</small></p>':'')+gi.map(row).join('')+'</div>'}).join('')
+  +'<div class="fm-life-acts"><button type="button" class="fm-bk-del" id="fmRunDel">목록 지우기</button></div>';
+ box.querySelectorAll('[data-run-on]').forEach(b=>b.onclick=()=>{const l=fmLList(FM_CT),c=l.find(x=>x.id===b.dataset.runOn);if(!c)return;const on=c.status!=='done';c.status=on?'done':'want';if(on)c.doneAt=localDate(new Date());else delete c.doneAt;c.up=Date.now();if(fmLPut(FM_CT,l)){fmLifeRender();const rest=l.filter(x=>x.run===id&&x.status!=='done');if(on&&!rest.length)fmCele('🍿','정주행 완료!',r.name);else if(on&&c.grp&&!rest.some(x=>x.grp===c.grp))fmCele('🎬',c.grp+' 끝!',rest[0]?'다음: '+rest[0].title:'')}});
+ box.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>fmCtEdit(b.dataset.ct));
+ $('fmRunDel').onclick=async()=>{if(!await window.fmAsk('「'+r.name+'」 목록을 지울까요? 영화는 콘텐츠 보관함에 그대로 남아요',{ok:'지우기',cancel:'취소'}))return;const l=fmLList(FM_CT);for(const c of l)if(c.run===id){delete c.run;delete c.ord;delete c.grp}if(fmLPut(FM_CT,l,{runs:fmRuns().filter(x=>x.id!==id)})){fmLifeSub=null;fmLayerDone();fmLifeRender()}}}
 function fmCtToday(){let k=fmCtKind,m=0;const draw=f=>{const l=fmLList(FM_CT).filter(c=>/^(want|doing)$/.test(c.status)&&(!k||c.kind===k)),fit=l.filter(c=>!m||+c.min>0&&+c.min<=m),noT=m?l.filter(c=>!(+c.min>0)):[],pick=a=>[...a].sort((x,y)=>(y.status==='doing')-(x.status==='doing')||(fmCtPick?Math.random()-.5:(x.at||0)-(y.at||0))).slice(0,5);
   f.querySelector('#fmCtPickBox').innerHTML=(fit.length?'<div class="fm-life-rows">'+pick(fit).map(c=>'<button type="button" class="fm-life-row" data-ct-go="'+c.id+'"><i>'+(FM_CT_K[c.kind]||FM_CT_K.etc)[0]+'</i><span><b>'+safe(c.title)+'</b><small>'+[FM_CT_S[c.status],+c.min?c.min+'분':'',fmCtProg(c),safe(c.platform||'')].filter(Boolean).join(' · ')+'</small></span></button>').join('')+'</div>':'<p class="fm-life-empty">'+(m?'이 시간에 맞는 걸 못 찾았어요':'후보가 없어요')+'</p>')
    +(noT.length?'<p class="fm-life-h">시간을 안 적은 것 '+noT.length+'개</p><div class="fm-life-chips">'+noT.slice(0,8).map(c=>'<button type="button" data-ct-go="'+c.id+'">'+safe(c.title)+'</button>').join('')+'</div>':'');
@@ -4000,7 +4030,7 @@ $m('fmMonthlyRecord').addEventListener('click',async()=>{if(!await fmAsk('오늘
 </script><script id="fm-pwa-updates">
 (()=>{
  if(!('serviceWorker' in navigator))return;
- const BUILD='fire-mate-v3-5-289',VERSION='3.5.289';
+ const BUILD='fire-mate-v3-5-290',VERSION='3.5.290';
  let busy=false,available=false,registration=null,lastCheck=0,checking=false;
  const watched=new WeakSet();
  const button=document.createElement('button');
@@ -4214,4 +4244,4 @@ $m('fmMonthlyRecord').addEventListener('click',async()=>{if(!await fmAsk('오늘
 #fmUniformExperimentInputs{padding-top:2px}
 #fmLifeConditions>.stack>.mini{line-height:1.6}
 #view-firecalc #fmPreviewResult{margin-top:4px}
-</style><script src="./js/features.js?v=3.5.289"></script></body></html>
+</style><script src="./js/features.js?v=3.5.290"></script></body></html>

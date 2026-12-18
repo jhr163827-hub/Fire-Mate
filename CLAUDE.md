@@ -240,3 +240,8 @@ FIRE_MATE_URL=http://127.0.0.1:4180 python3 -m unittest discover -s tests -p 'te
 - 화면 문구: `◷ … 조회 · 5/7종목 · 2종목은 이전 가격`(예전 `종목 성공 · 종목 실패`), 자산 화면 상자 제목 `이전 가격 N종목 · 이유 보기`.
 - 자동 테스트에선 `__fmChartQuoteTest`가 있을 때만(다른 테스트의 시드 가격이 바뀌지 않게). 테스트 `tests/quote-fallback.spec.cjs`(서비스 워커 막고 chart-data 응답을 바꿔서).
 - v3.5.289 코인: 업비트가 HTTP 429(요청 많음)면 1.5초 뒤 한 번 더, 그래도 못 받은 코인은 Cloudflare 시세 함수 `/api/quotes?s=BTC-KRW`(Yahoo, 키 없음)로 채움(테스트는 `__fmCfTest`일 때만). 테스트는 `tests/quote-fallback.spec.cjs` 두 번째.
+
+## v3.5.290 🍿 정주행 목록 (콘텐츠 보관함, 사용자 "연휴에 집에서 볼 마블 영화 순서 체크")
+- 콘텐츠 보관함 `🍿 정주행 목록 만들기`(`#fmRunNew`, `fmRunSheet`): 이름 + 목록 붙여넣기 → `fmRunParse`(한 줄에 하나, `DAY 1`·`D1`·`1일차`는 묶음(줄 앞에 붙어 있어도), `126분`은 시간, `⭐`는 추천, 디즈니+·넷플릭스·티빙·웨이브·쿠팡플레이·왓챠·애플TV+·극장은 `platform`, 표 머리·`총 …`·구분선은 건너뜀, 시간이 적힌 줄이 하나라도 있으면 시간 없는 줄(설명 글)은 뺌). `firemate_content_v1`에 `runs`[{id,name,at}](같은 키, `fmLPut` extra), 각 콘텐츠에 `run`·`ord`·`grp`·`min`·`star`; 이미 담긴 같은 제목(목록 없는 것)은 새로 안 만들고 묶음.
+- 목록 화면(`fmLifeSub='run:<id>'`, `fmRunView`): 위 `N / M편`·`남은 N시간 · 다음: …` 막대, DAY별 묶음(`DAY 1 1/3 · 6시간 5분`), 줄의 동그라미 체크(`.fm-run-chk`) = 그 콘텐츠 완료(`doneAt`)·해제, 묶음을 다 보면 `fmCele`, 전부 보면 `정주행 완료!`, 제목을 누르면 기존 콘텐츠 창(별점·감상). `목록 지우기`는 목록만(영화는 보관함에 남음). 보관함 첫 화면에 목록 카드(`[data-run]`, 진행·남은 시간·%).
+- 테스트 `tests/marathon.spec.cjs`.
